@@ -1,0 +1,4 @@
+# Keylume — rumdl Markdown linter configuration
+[global]
+exclude = ["target/**", "ARCHIVES/**", "dist/**"]
+disable = ["MD013"] # Disable 80-char line length for wide Markdown tables & Vietnamese prose

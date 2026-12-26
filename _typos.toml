@@ -1,0 +1,12 @@
+# Keylume — typos spellchecker configuration
+# Keep English code/docs spellcheck enabled while allowing valid Vietnamese words.
+[files]
+extend-exclude = ["target/**", "ARCHIVES/**", "dist/**"]
+
+[default.extend-words]
+tham = "tham"
+thay = "thay"
+Vai = "Vai"
+thi = "thi"
+ba = "ba"
+ket = "ket"

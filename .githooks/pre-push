@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# === 1. META ==================================================================
+# Keylume Local CI Gate — Tier 2 (before every push) + Git LFS pre-push.
+# Doc ref: docs/dev/08-solo-cicd-work-process.md (Steps 4-5, Local CI when offline)
+set -euo pipefail
+
+if command -v git-lfs >/dev/null 2>&1; then
+  echo "[Keylume pre-push] Checking Git LFS objects"
+  git lfs pre-push "$@"
+fi
+
+echo "[Keylume pre-push] Running Tier 2 / Local CI gate: just verify-pr"
+exec ./scripts/verify-gate.sh pr

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# === 1. META ==================================================================
+# Keylume Local CI Gate — Tier 1 (before every commit).
+# Doc ref: docs/dev/08-solo-cicd-work-process.md (Step 4, Principle 2: never --no-verify)
+set -euo pipefail
+
+echo "[Keylume pre-commit] Running Tier 1 gate: just check-fast"
+exec ./scripts/verify-gate.sh fast

@@ -1,0 +1,18 @@
+# === 1. LINE ENDINGS & TEXT NORMALIZATION ====================================
+* text=auto eol=lf
+*.md text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+*.fish text eol=lf
+*.yml text eol=lf
+
+# === 2. GIT LFS — LARGE BINARY ASSETS (Master Plan section 8.1) ==============
+# Models, SoundFonts and acoustic WAV fixtures stay out of normal Git history.
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.sf2 filter=lfs diff=lfs merge=lfs -text
+fixtures/audio/**/*.wav filter=lfs diff=lfs merge=lfs -text
+
+# === 3. OTHER BINARIES =======================================================
+*.png binary
+*.docx binary
