@@ -1,0 +1,39 @@
+# === 1. META ==================================================================
+# Keylume — cargo-deny policy (Master Plan sections 3, 10.3)
+[graph]
+all-features = true
+
+# === 2. LICENSE POLICY (MIT OR Apache-2.0 + permissive transitive crates) ====
+[licenses]
+version = 2
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Zlib",
+    "CC0-1.0",
+    "MPL-2.0",
+]
+confidence-threshold = 0.8
+
+# === 3. BANS & DUPLICATES =====================================================
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+
+# === 4. SOURCE RESTRICTIONS (NO UNVETTED REGISTRIES / GIT DEPS) ==============
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+
+# === 5. SECURITY ADVISORIES ===================================================
+[advisories]
+version = 2
+yanked = "warn"
