@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | **Mã tài liệu** | `KEYLUME-DOC-DEV-002` |
-| **Phiên bản tài liệu** | **`v0.0.1`** |
+| **Phiên bản tài liệu** | **`v0.0.1.1`** |
 | **Trạng thái** | `Baseline` |
 | **Đối tượng đọc** | `DEV` |
 | **Nguồn chuẩn (SoT)** | `docs/dev/00-master-plan.md` §5, `docs/dev/07-code-templates-and-loc-guide.md` §3 |
@@ -21,6 +21,9 @@ Mọi ngưỡng nhạy cảm **phải nằm trong `DspConfig`** (không hard-cod
 | `a4_hz` | `440.0` Hz | Chuẩn cao độ tham chiếu (cho phép `435–446 Hz`) |
 | `window_size` | `2048` | Kích thước cửa sổ phân tích |
 | `hop_size` | `512` | Bước trượt frame |
+| `debounce_frames` | `3` | Số frame ổn định trước khi đổi nốt |
+| `onset_flux_min` | `0.06` | Ngưỡng spectral flux tương đối báo onset |
+| `hps_octave_ratio` | `1.25` | Tỉ lệ điểm HPS để chọn `f0/2` chống nhảy quãng 8 |
 
 ## 2 Tiền xử lý Mic Piano cơ (Phase 1, POC ở Phase 0)
 
@@ -30,8 +33,8 @@ Mọi ngưỡng nhạy cảm **phải nằm trong `DspConfig`** (không hard-cod
 ## 3 Ánh xạ cao độ & Nhận diện đơn âm
 
 - **Công thức:** `midi = 69 + 12 * log2(f / f_A4)`, `cents = 100 * (midi_f - round(midi_f))`.
-- **YIN / McLeod Pitch Method (MPM)**: Normalized Square Difference Function tìm `f0` + `clarity ∈ [0..1]` (`pitch-detection`, `pyin-rs`).
-- **Hann-Windowed FFT + Parabolic Interpolation**: giảm rò phổ, nội suy đỉnh parabol (`pitch-detector`, `rustfft`).
+- **YIN / McLeod Pitch Method (MPM)**: Normalized Square Difference Function tìm `f0` + `clarity ∈ [0..1]`. Ở Phase 0 (`keylume-dsp`), **YIN được tự cài đặt trên `rustfft`** (tương quan chéo FFT + CMNDF + nội suy parabol) để làm chủ toàn bộ buffer (không alloc mỗi frame); `pitch-detection` / `pyin-rs` giữ là lựa chọn mở rộng cho Phase 1.
+- **Hann-Windowed FFT + Parabolic Interpolation**: giảm rò phổ, nội suy đỉnh parabol (`rustfft`).
 
 ## 4 Lọc hài âm — Chống nhảy quãng 8 (Rủi ro `R1`)
 
@@ -62,3 +65,4 @@ Dây piano phát hài âm bậc 2/3 mạnh dễ gây nhầm `C3 → C4`: dùng *
 | Version | Ngày | Loại | Tóm tắt thay đổi |
 | :--- | :--- | :--- | :--- |
 | `v0.0.1` | `2026-12-27` | `Initial` | Đặc tả `DspConfig`, tiền xử lý mic, YIN/MPM, HPS chống nhảy quãng 8 và lộ trình thuật toán theo Master Plan §5. |
+| `v0.0.1.1` | `2026-12-27` | `PATCH` (Phase 0 P0.3) | Bổ sung `onset_flux_min`, `hps_octave_ratio`, `debounce_frames` vào `DspConfig`; ghi rõ YIN tự cài trên `rustfft` ở Phase 0 để giữ buffer pre-allocated. |

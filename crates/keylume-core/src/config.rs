@@ -24,6 +24,10 @@ pub const DEFAULT_WINDOW_SIZE: usize = 2048;
 pub const DEFAULT_HOP_SIZE: usize = 512;
 /// Số frame liên tiếp giữ ổn định trước khi chuyển nốt (debounce).
 pub const DEFAULT_DEBOUNCE_FRAMES: u8 = 3;
+/// Ngưỡng spectral flux tương đối để phát hiện onset (tách nốt mới khỏi tiếng ngân).
+pub const DEFAULT_ONSET_FLUX_MIN: f32 = 0.06;
+/// Tỉ lệ điểm HPS để chấp nhận nốt dưới (f0/2), chống nhảy quãng 8 (`R1`).
+pub const DEFAULT_HPS_OCTAVE_RATIO: f32 = 1.25;
 
 // === 3. PUBLIC TYPES & ERRORS ===============================================
 /// Lỗi có thể phát sinh trong `keylume-core`.
@@ -69,6 +73,10 @@ pub struct DspConfig {
     pub hop_size: usize,
     /// Số frame ổn định liên tiếp trước khi đổi nốt.
     pub debounce_frames: u8,
+    /// Ngưỡng spectral flux tương đối để báo onset.
+    pub onset_flux_min: f32,
+    /// Tỉ lệ HPS tối thiểu để chọn nốt gốc thấp hơn một quãng 8.
+    pub hps_octave_ratio: f32,
 }
 
 impl Default for DspConfig {
@@ -82,6 +90,8 @@ impl Default for DspConfig {
             window_size: DEFAULT_WINDOW_SIZE,
             hop_size: DEFAULT_HOP_SIZE,
             debounce_frames: DEFAULT_DEBOUNCE_FRAMES,
+            onset_flux_min: DEFAULT_ONSET_FLUX_MIN,
+            hps_octave_ratio: DEFAULT_HPS_OCTAVE_RATIO,
         }
     }
 }
@@ -99,6 +109,11 @@ impl DspConfig {
         if !(0.0..=1.0).contains(&self.clarity_min) {
             return Err(CoreError::InvalidConfig("clarity_min must be in [0, 1]"));
         }
+        if !(-120.0..0.0).contains(&self.noise_gate_db) {
+            return Err(CoreError::InvalidConfig(
+                "noise_gate_db must be in [-120, 0)",
+            ));
+        }
         if self.window_size == 0 || self.hop_size == 0 || self.hop_size > self.window_size {
             return Err(CoreError::InvalidConfig(
                 "require 0 < hop_size <= window_size",
@@ -106,6 +121,12 @@ impl DspConfig {
         }
         if self.high_pass_hz < 0.0 || self.high_pass_hz >= self.a4_hz / 2.0 {
             return Err(CoreError::InvalidConfig("high_pass_hz out of range"));
+        }
+        if !(0.0..=1.0).contains(&self.onset_flux_min) {
+            return Err(CoreError::InvalidConfig("onset_flux_min must be in [0, 1]"));
+        }
+        if self.hps_octave_ratio <= 1.0 {
+            return Err(CoreError::InvalidConfig("hps_octave_ratio must be > 1"));
         }
         Ok(())
     }

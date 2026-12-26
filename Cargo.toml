@@ -25,7 +25,6 @@ keylume-dsp = { path = "crates/keylume-dsp", version = "0.0.1" }
 
 # === 3. SHARED EXTERNAL DEPENDENCIES (MASTER PLAN SECTION 4) =================
 midly = "0.5"
-pitch-detection = "0.3"
 rustfft = "6.4"
 symphonia = { version = "0.5", default-features = false, features = ["wav"] }
 
