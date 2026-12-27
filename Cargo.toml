@@ -1,0 +1,45 @@
+# === 1. WORKSPACE & SHARED PACKAGE METADATA ==================================
+# Keylume — 100% Rust, acoustic-piano-first, offline on-device.
+# Doc ref: docs/dev/00-master-plan.md sections 3, 9.2, 10.3.
+[workspace]
+resolver = "2"
+# Các member còn lại (theory, score, practice, audio, storage, apps/web,
+# apps/android) được bổ sung đúng Phase tương ứng theo Master Plan mục 6.
+members = [
+    "crates/keylume-core",
+    "crates/keylume-dsp",
+    "apps/poc",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/BeginnerCoder52/Keylume"
+authors = ["BeginnerCoder52 <126638696+BeginnerCoder52@users.noreply.github.com>"]
+
+# === 2. INTERNAL CRATES =======================================================
+[workspace.dependencies]
+keylume-core = { path = "crates/keylume-core", version = "0.0.1" }
+keylume-dsp = { path = "crates/keylume-dsp", version = "0.0.1" }
+
+# === 3. SHARED EXTERNAL DEPENDENCIES (MASTER PLAN SECTION 4) =================
+midly = "0.5"
+rustfft = "6.4"
+symphonia = { version = "0.5", default-features = false, features = ["wav", "pcm"] }
+
+# === 4. PROFILE & LINT POLICY ================================================
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+# Các dependency/package field dùng chung được khai báo sớm cho các Phase sau.
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
+unused_workspace_package_fields = "allow"

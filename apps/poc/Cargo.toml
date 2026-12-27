@@ -1,0 +1,24 @@
+# === 1. PACKAGE & WORKSPACE INHERITANCE =======================================
+[package]
+name = "keylume-poc"
+description = "Phase 0 CLI: WAV/MIDI POC and acoustic monophonic pitch check"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+# === 2. DEPENDENCIES ==========================================================
+[dependencies]
+keylume-core.workspace = true
+keylume-dsp.workspace = true
+midly.workspace = true
+symphonia.workspace = true
+
+# Mic POC chỉ biên dịch trên native; production dùng AudioCapture + ringbuf (Phase 1).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+cpal = "0.15"

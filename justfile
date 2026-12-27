@@ -30,8 +30,11 @@ bench-dsp:
 # === 5. RELEASE & EXPORT (TIER 3) ===========================================
 export-plan version:
     mkdir -p dist/docs ARCHIVES/docs
-    @if ls dist/docs/*.docx >/dev/null 2>&1; then mv dist/docs/*.docx ARCHIVES/docs/; fi
+    @if ls dist/docs/keylume-master-plan-*.docx >/dev/null 2>&1; then mv dist/docs/keylume-master-plan-*.docx ARCHIVES/docs/; fi
     python3 scripts/build_docx.py {{version}}
+
+export-excel:
+    python3 scripts/build_excel_docs.py
 
 verify-release version:
     ./scripts/verify-gate.sh release "{{version}}"

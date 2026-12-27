@@ -1,0 +1,17 @@
+# === 1. PACKAGE & WORKSPACE INHERITANCE =======================================
+[package]
+name = "keylume-dsp"
+description = "Acoustic piano DSP: high-pass, noise gate, onset, YIN pitch and HPS"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+# === 2. DEPENDENCIES ==========================================================
+[dependencies]
+keylume-core.workspace = true
+rustfft.workspace = true

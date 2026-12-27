@@ -3,15 +3,30 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | **Mã tài liệu** | `KEYLUME-DOC-LOG-001` |
-| **Phiên bản tài liệu** | **`v0.0.5.1`** |
+| **Phiên bản tài liệu** | **`v0.0.5.3`** |
 | **Trạng thái** | `Active` |
 | **Đối tượng đọc** | `DEV` |
 | **Nguồn chuẩn (SoT)** | `docs/dev/logs/release-validation-log.md` |
-| **Cập nhật lần cuối** | `2026-12-26` |
+| **Cập nhật lần cuối** | `2026-12-28` |
 
 Nhật ký tự kiểm tra & xác thực (Self-Verify & Validate) cho từng release tài liệu và mã nguồn.
 
 ---
+
+## `v0.0.5.3` (Live Staff SVG Spec `v0.0.5.2` + Sketch Reference) — `2026-12-28`
+
+- **Phạm vi:** Bổ sung đặc tả `LiveStaffSvg` (vẽ 1 nốt & xếp chồng hợp âm theo `sketches/sketch_1.png`) vào `09-ui-and-typography-guide.md` (`v0.0.1.2`) và `00-master-plan.md` (`v0.0.5.2`); xuất `dist/docs/keylume-master-plan-v0.0.5.2.docx` và lưu `v0.0.5.1` vào `ARCHIVES/docs/`.
+- **Kiểm tra tự động:** `just check-docs` PASS (`7/7`, `16/16` files `rumdl`/`typos`/`lychee` sạch, DOCX `v0.0.5.2` `1,002,417 bytes` / `41` TOC links); `just check-loc` PASS (`36` files, `0` warnings).
+
+## `v0.0.5.2` (Phase 0 Complete + 4 Excel Architecture Docs) — `2026-12-28`
+
+- **Phạm vi:** Hoàn tất P0.4 (`apps/poc` CLI, `fixtures/`, `27/27` tests PASS) và phát hành 4 bảng Excel kiến trúc tại `dist/docs/` (`component-list`, `interface-list`, `api-list`, `data-dictionary`, đều ở `v0.0.1`).
+- **Kiểm tra tự động:**
+  - `just check-fast`: PASS (`27/27` tests, `clippy -D warnings`, `fmt`)
+  - `just check-docs`: PASS (`12/12` Markdown governance, `rumdl`, `typos`, `lychee`, `cargo doc`)
+  - `just check-loc`: PASS (`36+` files, `0` warnings)
+  - `cargo machete` & `wasm32-unknown-unknown` & `cargo deny check`: PASS
+  - `4/4 XLSX`: PASS (`00_INDEX` clickable hyperlinks, `A1` back-links, `99_CHANGELOG`, `freeze_panes`, `AutoFilter`)
 
 ## `v0.0.5.1` (Git SHA-256 Baseline & Changelog Generator) — `2026-12-27`
 
@@ -105,3 +120,5 @@ Nhật ký tự kiểm tra & xác thực (Self-Verify & Validate) cho từng rel
 | `v0.0.4` | `2026-12-26` | `PATCH` | Ghi nhận bộ script tự động + setup Ubuntu/CachyOS và biên bản chạy thật `./scripts/verify-gate.sh pr`. |
 | `v0.0.5` | `2026-12-26` | `PATCH` | Bổ sung biên bản xác thực `v0.0.5`: TOC 41 hyperlink bấm nhảy, Header/Footer tối giản, chuẩn ISO 2145 & `scripts/build_docx.py`. |
 | `v0.0.5.1` | `2026-12-27` | `TINY` | Ghi nhận baseline Git **SHA-256**, thay `git-cliff` bằng `scripts/gen-changelog.sh` và kết quả self-verify sau điều chỉnh. |
+| `v0.0.5.2` | `2026-12-28` | `TINY` | Ghi nhận hoàn tất Phase 0 P0.4 (`27/27` tests) và 4 tài liệu Excel kiến trúc `v0.0.1`. |
+| `v0.0.5.3` | `2026-12-28` | `TINY` | Ghi nhận cập nhật đặc tả `LiveStaffSvg` từ `sketches/sketch_1.png` và xuất DOCX `v0.0.5.2`. |
