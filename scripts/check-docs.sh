@@ -77,7 +77,7 @@ else
 fi
 
 # === 3. ARCHIVES & NO-TIMESTAMP FILENAME CHECK ==============================
-echo "=== [2/5] Checking DOCX naming (no timestamps) & ARCHIVES layout ==="
+echo "=== [2/5] Checking DOCX/XLSX naming (no timestamps) & ARCHIVES layout ==="
 if python3 - "$ROOT_DIR" <<'PY'
 import pathlib, re, sys
 root = pathlib.Path(sys.argv[1])
@@ -87,11 +87,11 @@ for sub in ("dist/docs", "ARCHIVES/docs"):
     d = root / sub
     if not d.exists():
         continue
-    files = sorted(p for p in d.glob("*.docx"))
-    if sub == "dist/docs" and len(files) > 1:
-        print(f"  WARN/FAIL: dist/docs has {len(files)} docx files (expected <= 1 current snapshot)")
+    docx_files = sorted(p for p in d.glob("*.docx"))
+    if sub == "dist/docs" and len(docx_files) > 1:
+        print(f"  WARN/FAIL: dist/docs has {len(docx_files)} docx files (expected <= 1 current snapshot)")
         bad += 1
-    for p in files:
+    for p in sorted(list(d.glob("*.docx")) + list(d.glob("*.xlsx"))):
         if ts_re.search(p.name):
             print(f"  FAIL: Timestamp found in filename: {p.relative_to(root)}")
             bad += 1
@@ -100,9 +100,9 @@ for sub in ("dist/docs", "ARCHIVES/docs"):
 sys.exit(1 if bad else 0)
 PY
 then
-  ok "DOCX naming & ARCHIVES layout"
+  ok "DOCX/XLSX naming & ARCHIVES layout"
 else
-  fail "DOCX naming or ARCHIVES layout violation"
+  fail "DOCX/XLSX naming or ARCHIVES layout violation"
 fi
 
 # === 4. DOCX ZIP/XML INTEGRITY CHECK ========================================

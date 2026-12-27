@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | **Mã tài liệu** | `KEYLUME-DOC-DEV-001` |
-| **Phiên bản tài liệu** | **`v0.0.1`** |
+| **Phiên bản tài liệu** | **`v0.0.1.1`** |
 | **Trạng thái** | `Baseline` |
 | **Đối tượng đọc** | `DEV` |
 | **Nguồn chuẩn (SoT)** | `docs/dev/00-master-plan.md` §2, §3 |
@@ -56,6 +56,15 @@ Mic (AudioWorklet / cpal AAudio)
 
 Phase 0 kết thúc khi CLI đọc WAV mẫu in đúng `C4 / Hz / cents` cho `C3–C6` và test `.mid` bằng `midly` chạy xanh (`00-master-plan.md` §6). Từ Phase 1, `keylume-core` + `keylume-dsp` được gọi từ `apps/web` qua `AudioCapture` và Web Worker mà không đổi logic DSP.
 
+## 6 Bảng kiểm kê kiến trúc chi tiết (Excel Workbooks)
+
+Toàn bộ phân rã thành phần, ranh giới trait, API đã/dự kiến cài đặt và từ điển dữ liệu được duy trì tại `dist/docs/` theo chuẩn `10-document-formatting-standard.md` §5:
+
+- `dist/docs/keylume-component-list-v0.0.1.xlsx` — Crates, modules, processing blocks, UI & tooling theo `P0–P6`
+- `dist/docs/keylume-interface-list-v0.0.1.xlsx` — Traits, luồng real-time `rtrb`/threads & external adapters
+- `dist/docs/keylume-api-list-v0.0.1.xlsx` — Chữ ký hàm `P0` đã cài đặt & `P1–P6` dự kiến
+- `dist/docs/keylume-data-dictionary-v0.0.1.xlsx` — Structs, enums, miền giá trị, storage schemas & hằng số
+
 ---
 
 ## Document Changelog
@@ -63,3 +72,4 @@ Phase 0 kết thúc khi CLI đọc WAV mẫu in đúng `C4 / Hz / cents` cho `C3
 | Version | Ngày | Loại | Tóm tắt thay đổi |
 | :--- | :--- | :--- | :--- |
 | `v0.0.1` | `2026-12-27` | `Initial` | Ghi nhận cấu trúc workspace 7 crates + 2 apps, 2 trait nền tảng, luồng real-time lock-free và ranh giới Phase 0 → Phase 1 theo Master Plan §2–§3. |
+| `v0.0.1.1` | `2026-12-28` | `TINY` | Bổ sung liên kết tới 4 bảng kiểm kê kiến trúc Excel (`component_list`, `interface_list`, `API_list`, `data_dictionary`) tại `dist/docs/`. |
