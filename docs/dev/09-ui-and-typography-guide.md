@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | **Mã tài liệu** | `KEYLUME-DOC-DEV-009` |
-| **Phiên bản tài liệu** | **`v0.0.1.1`** |
+| **Phiên bản tài liệu** | **`v0.0.1.2`** |
 | **Trạng thái** | `Baseline` |
 | **Đối tượng đọc** | `DEV` |
 | **Nguồn chuẩn (SoT)** | `docs/dev/09-ui-and-typography-guide.md` |
-| **Cập nhật lần cuối** | `2026-12-26` |
+| **Cập nhật lần cuối** | `2026-12-28` |
 
 > **Mục tiêu:** Thiết lập hệ thống chữ (ký hiệu âm nhạc **SMuFL** + font chữ tiêu đề/lời/UI) hợp pháp **100% mã nguồn mở** để nhúng offline vào Web PWA & Android APK, đồng thời định hình giao diện **Keylume** dễ đọc khi đặt trên giá nhạc piano cơ ở khoảng cách `50 – 80 cm`.
 
@@ -87,6 +87,26 @@ Tất cả phần mềm khắc nhạc hiện đại dùng chuẩn **SMuFL** đ�
 - **Calibration Drawer:** Chỉnh nhanh `A4 (435–446 Hz)`, `Noise Gate (dB)`, `Clarity`, nút `Đo nền ồn phòng 5 giây`.
 - **Flashcard Trainer:** Hiện nốt ngẫu nhiên trên khóa Sol/Fa → bấm đàn thật → đếm chuỗi đúng & tốc độ phản xạ.
 
+### 3.3 Đặc tả vẽ Khuông nhạc Tức thì (Live Note & Chord Staff SVG — tham chiếu `sketches/sketch_1.png`)
+
+Ngoài trình render toàn bản nhạc ở Phase 3 (`acorde-render-svg`), ngay từ **Phase 1** Keylume có thành phần **`LiveStaffSvg`** chuyên vẽ tức thì **1 nốt** (theo đúng minh họa `sketches/sketch_1.png`: khóa nhạc + 5 dòng kẻ + hình nốt đen + tên nốt `C4` bên dưới) và mở rộng thành **hợp âm** ở **Phase 2**:
+
+1. **Ánh xạ vị trí chuẩn theo bước Diatonic (`diatonic_step`):**
+   - Quy đổi nốt từ MIDI/tên nốt sang `step = octave * 7 + letter_index` (`C=0, D=1, E=2, F=3, G=4, A=5, B=6`).
+   - **Khóa Sol (Treble Clef):** dòng dưới cùng (`E4`, `step = 30`) làm gốc → mỗi nửa khoảng cách giữa 2 dòng (`staff_space / 2`) tương ứng 1 `step`:
+     - **`C4` (Middle C, `step = 28`)** nằm ở **1 dòng kẻ phụ dưới** khóa Sol (`-2` bước dưới `E4`), đồng thời có thể hiện trên **1 dòng kẻ phụ trên** khóa Fa ở chế độ Grand Staff.
+     - **`G4` (`step = 32`)** nằm trên **dòng 2** khóa Sol; **`C5` (`step = 35`)** nằm ở **khe 3**.
+   - **Khóa Fa (Bass Clef):** dòng trên cùng (`A3`, `step = 26`) làm gốc (tính xuống tới `E2` và các dòng kẻ phụ dưới).
+2. **Dòng kẻ phụ (Ledger Lines) & Dấu hóa:**
+   - Tự động vẽ gạch ngang ngắn cho các nốt vượt ngoài 5 dòng (vd `C4` dưới khóa Sol, `A5` trên khóa Sol, `E2` dưới khóa Fa).
+   - Hiển thị dấu hóa (`♯` / `♭` từ `Leland` / SMuFL) bên trái đầu nốt theo giọng (Key Signature) hoặc chế độ hiển thị ưu tiên người mới.
+3. **Đầu nốt, đuôi nốt (Stem) & Nhãn tên nốt:**
+   - Phase 1 hiển thị **nốt đen (quarter notehead)** kèm đuôi nốt: hướng **lên** nếu nốt thấp hơn dòng 3 (`B4` ở khóa Sol / `D3` ở khóa Fa), hướng **xuống** nếu từ dòng 3 trở lên.
+   - Hiển thị nhãn rõ bên dưới khuông (vd `C4` hoặc `Đô 4`) đúng như `sketches/sketch_1.png`, đổi màu tức thì theo trạng thái (đúng / lệch cents / chờ).
+4. **Mở rộng cho Hợp âm ở Phase 2 (`Chord Stack`):**
+   - Sắp xếp các nốt trong hợp âm theo cao độ tăng dần trên cùng 1 đuôi nốt chung.
+   - Khi có hai nốt cách nhau **quãng 2 liền kề** (vd `C4` + `D4`), tự động đẩy lệch ngang một đầu nốt sang phải (`second-interval offset`) và xếp cột dấu hóa từ phải sang trái để không bao giờ đè lên nhau.
+
 ---
 
 ## 4 Lệnh tải Font mã nguồn mở sau này (CachyOS / `fish`)
@@ -117,3 +137,4 @@ sudo pacman -S --needed noto-fonts ttf-jetbrains-mono tex-gyre-fonts
 | :--- | :--- | :--- | :--- |
 | `v0.0.1` | `2026-12-26` | `Initial` | Tổng hợp SMuFL notation fonts (phân tách Open Source SIL OFL vs Proprietary), Text fonts theo thể loại âm nhạc, 4 Preset Theme cho Keylume, định hướng UI/UX giá nhạc piano cơ và lệnh chuẩn bị font trên CachyOS/`fish`. |
 | `v0.0.1.1` | `2026-12-26` | `TINY` | Đồng bộ tiêu đề mục theo chuẩn ISO 2145 (`KEYLUME-DOC-STD-010`): bỏ dấu chấm sau số mục cuối. |
+| `v0.0.1.2` | `2026-12-28` | `TINY` | Bổ sung mục `3.3` đặc tả vẽ khuông nhạc tức thì `LiveStaffSvg` cho 1 nốt & hợp âm theo minh họa `sketches/sketch_1.png`. |
