@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | **Mã tài liệu** | `KEYLUME-DOC-DEV-009` |
-| **Phiên bản tài liệu** | **`v0.0.1.2`** |
+| **Phiên bản tài liệu** | **`v0.0.1.3`** |
 | **Trạng thái** | `Baseline` |
 | **Đối tượng đọc** | `DEV` |
 | **Nguồn chuẩn (SoT)** | `docs/dev/09-ui-and-typography-guide.md` |
-| **Cập nhật lần cuối** | `2026-12-28` |
+| **Cập nhật lần cuối** | `2027-01-01` |
 
 > **Mục tiêu:** Thiết lập hệ thống chữ (ký hiệu âm nhạc **SMuFL** + font chữ tiêu đề/lời/UI) hợp pháp **100% mã nguồn mở** để nhúng offline vào Web PWA & Android APK, đồng thời định hình giao diện **Keylume** dễ đọc khi đặt trên giá nhạc piano cơ ở khoảng cách `50 – 80 cm`.
 
@@ -81,11 +81,23 @@ Tất cả phần mềm khắc nhạc hiện đại dùng chuẩn **SMuFL** đ�
    - **Mục tiêu chạm Android:** mọi nút điều khiển tối thiểu `48 × 48 dp` để bấm nhanh không bị nhầm khi đang gác tay trên phím.
 5. **Chế độ tập không phân tâm (Focus Mode):** 1 nút ẩn toàn bộ menu phụ, chỉ giữ bản nhạc + con trỏ + bàn phím ảo + Metronome.
 
-### 3.2 Cấu trúc màn hình MVP (Phase 1)
+### 3.2 Kiến trúc 3 Trang Chính của Keylume Web App
 
-- **Live Note Detector:** Đồng hồ tuner (`cents` + `Hz`), tên nốt lớn (`C4` / `Đô 4`), Grand Staff 1 nốt, dải bàn phím ảo `C2–C6` (cho phép kéo mở rộng 88 phím).
-- **Calibration Drawer:** Chỉnh nhanh `A4 (435–446 Hz)`, `Noise Gate (dB)`, `Clarity`, nút `Đo nền ồn phòng 5 giây`.
-- **Flashcard Trainer:** Hiện nốt ngẫu nhiên trên khóa Sol/Fa → bấm đàn thật → đếm chuỗi đúng & tốc độ phản xạ.
+Giao diện Web (và đóng gói Android sau này) xoay quanh **3 trang chính** trên thanh điều hướng gọn:
+
+1. **Trang 1 — Nhận diện Nốt (`Note Detector` · Phase 1 MVP):**
+   - **Chọn đàn trước:** Chọn kích thước / loại bàn phím piano (`88 phím A0–C8`, `76 phím E1–G7`, `61 phím C2–C7`, `49 phím C2–C6`) để render đúng **keys layout** ở đáy màn hình.
+   - **Khi bật Microphone:** Đánh nốt bất kỳ trên piano cơ ngoài đời, màn hình hiển thị đồng bộ theo **3 tầng từ trên xuống dưới**:
+     - *Tầng trên:* Đèn trạng thái Mic, tần số (`Hz`), độ lệch (`cents`) & chỉ báo vị trí nốt trên khoảng phím/khóa nhạc.
+     - *Chính giữa (`LiveStaffSvg`):* Khuông nhạc **Khóa Sol hoặc Khóa Fa** cho khoảng quãng đang đánh (tự chuyển theo cao độ hoặc khóa tay), hiển thị nốt đen đúng dòng/khe; **dưới nốt nhạc ghi tên nốt bằng chữ** (vd `Do` / `Đô`) và **ngay dưới là ký hiệu chuẩn (`C4`)**.
+     - *Dưới cùng:* **Keys Layout** đúng số phím đã chọn với **phím tương ứng được tô sáng / đánh dấu**.
+   - **Tích hợp phụ:** Calibration Drawer (`A4 435–446 Hz`, `Noise Gate`, `Clarity`, đo nền ồn 5s) + **Flashcard Trainer** offline.
+2. **Trang 2 — Tải & Phân tích Sheet Music / MIDI (`Upload & Analyze` · Phase 3):**
+   - Nhập file `.musicxml`, `.mxl`, `.mid` lưu offline vào IndexedDB/OPFS; xem trước giọng, nhịp, tempo, nhãn hợp âm/bậc La Mã, màu tách tay Trái/Phải và mở sang Trang 3.
+3. **Trang 3 — Chơi đàn theo Nhịp (`Play & Practice` · Phase 3–4):**
+   - *Trên cùng:* **Tempo Maker / Metronome** (chỉnh BPM, tốc độ `10%–150%`, Auto-Speed Progression, Count-in, Wait-Mode, A–B Loop) + **4 chế độ hiển thị** (*Falling Notes* · *Lettered Notes* · *Color-Coded Sheet* · *Standard Sheet Music* — tham khảo từ Sakura Piano, không giới hạn lượt/paywall).
+   - *Chính giữa:* **1 dòng Sheet Music chạy ngang theo nhịp** (single-line scrolling staff strip), **bên dưới mỗi nốt nhạc ghi tên nốt ký hiệu (`C4`, `E4`...)** dễ đọc theo nhịp.
+   - *Dưới cùng:* **Keys Layout** sáng phím dẫn đường theo nhịp (kèm Falling Notes nếu bật).
 
 ### 3.3 Đặc tả vẽ Khuông nhạc Tức thì (Live Note & Chord Staff SVG — tham chiếu `sketches/sketch_1.png`)
 
@@ -138,3 +150,4 @@ sudo pacman -S --needed noto-fonts ttf-jetbrains-mono tex-gyre-fonts
 | `v0.0.1` | `2026-12-26` | `Initial` | Tổng hợp SMuFL notation fonts (phân tách Open Source SIL OFL vs Proprietary), Text fonts theo thể loại âm nhạc, 4 Preset Theme cho Keylume, định hướng UI/UX giá nhạc piano cơ và lệnh chuẩn bị font trên CachyOS/`fish`. |
 | `v0.0.1.1` | `2026-12-26` | `TINY` | Đồng bộ tiêu đề mục theo chuẩn ISO 2145 (`KEYLUME-DOC-STD-010`): bỏ dấu chấm sau số mục cuối. |
 | `v0.0.1.2` | `2026-12-28` | `TINY` | Bổ sung mục `3.3` đặc tả vẽ khuông nhạc tức thì `LiveStaffSvg` cho 1 nốt & hợp âm theo minh họa `sketches/sketch_1.png`. |
+| `v0.0.1.3` | `2027-01-01` | `TINY` | Chốt kiến trúc **3 Trang Chính** (`Note Detector` có chọn kích thước piano + nhãn `Do / C4` + Keys Layout; `Upload Sheet/MIDI`; `Play & Practice` có Tempo Maker + 1 dòng sheet chạy theo nhịp + 4 chế độ hiển thị tham khảo Sakura Piano). |

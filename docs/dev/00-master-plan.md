@@ -3,12 +3,12 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | **Mã tài liệu** | `KEYLUME-DOC-PLAN-001` |
-| **Phiên bản tài liệu** | **`v0.0.5.2`** *(Slow Versioning)* |
-| **Trạng thái** | `Baseline — Sẵn sàng vào Phase 0` |
+| **Phiên bản tài liệu** | **`v0.0.5.3`** *(Slow Versioning)* |
+| **Trạng thái** | `Baseline — Sẵn sàng vào Phase 1` |
 | **Nền tảng phát triển** | CachyOS Linux (`fish`) · Ubuntu/Debian (`bash`) |
 | **Thư mục dự án** | `/home/richardmelvin52/PROJECTS/Keylume` |
 | **Nguồn chuẩn (Source of Truth)** | `docs/dev/00-master-plan.md` (Markdown) |
-| **Bản phát hành đọc (Snapshot)** | `dist/docs/keylume-master-plan-v0.0.5.2.docx` *(bản cũ ở `ARCHIVES/docs/`)* |
+| **Bản phát hành đọc (Snapshot)** | `dist/docs/keylume-master-plan-v0.0.5.3.docx` *(bản cũ ở `ARCHIVES/docs/`)* |
 | **Giấy phép dự kiến** | `MIT OR Apache-2.0` *(kiểm tra tự động bằng `cargo-deny`)* |
 | **Ngày phát hành** | `2026-12-26` |
 
@@ -460,7 +460,8 @@ Chi tiết đầy đủ & lệnh tải font trên CachyOS/`fish` nằm ở `docs
   - *Jazz & Contemporary:* tham khảo *Inkpen2 Text*, *Petaluma Script*, *Finale Copyist Text* → dùng bản mở **`Petaluma Script` / `MuseJazz Text`**.
   - *Film, Games, Modern & UI:* tham khảo *Arial*, *Helvetica*, *Optima* → dùng **`Noto Sans`** *(rõ khi sight-reading)* + **`JetBrains Mono`** *(số đo Hz, cents, ms, BPM không bị giật)*.
 - **Định hướng UI cho giá nhạc piano cơ:** Đọc rõ từ `50–80 cm`, có **Paper Light Mode** (`#FAF8F3`) và **Studio Dark Mode** (`#0B1224`), màu riêng **Tay phải (`#2563EB`) / Tay trái (`#0F766E`) / Keylume Glow (`#F59E0B`)**, layout **Landscape** tối ưu tablet & chạm ≥ `48 dp`.
-- **Hiển thị nốt & hợp âm tức thì (`LiveStaffSvg` — xem `09-ui-and-typography-guide.md` §3.3 & `sketches/sketch_1.png`):** Ngay ở Phase 1, khuông nhạc SVG thuần Rust vẽ chính xác vị trí diatonic từng nốt đơn (kèm dòng kẻ phụ như `C4` dưới khóa Sol, dấu hóa `♯`/`♭`, đuôi nốt đen và nhãn `C4` bên dưới) rồi mở rộng sang xếp chồng hợp âm (lệch ngang quãng 2) ở Phase 2 trước khi dùng `acorde-render-svg` cho bản nhạc đầy đủ ở Phase 3.
+- **Hiển thị nốt & hợp âm tức thì (`LiveStaffSvg` — xem `09-ui-and-typography-guide.md` §3.3 & `sketches/sketch_1.png`):** Ngay ở Phase 1, khuông nhạc SVG thuần Rust vẽ chính xác vị trí diatonic từng nốt đơn (kèm dòng kẻ phụ như `C4` dưới khóa Sol, dấu hóa `♯`/`♭`, đuôi nốt đen và nhãn `Do / C4` bên dưới) rồi mở rộng sang xếp chồng hợp âm (lệch ngang quãng 2) ở Phase 2 trước khi dùng `acorde-render-svg` cho bản nhạc đầy đủ ở Phase 3.
+- **Kiến trúc 3 Trang Chính (`09-ui-and-typography-guide.md` §3.2):** (1) **Nhận diện Nốt** (chọn loại piano → 3 tầng: vị trí/tuner, khuông Sol/Fa `Do / C4`, Keys Layout sáng phím), (2) **Tải & Phân tích Sheet/MIDI**, (3) **Chơi đàn theo Nhịp** (**Tempo Maker**, **1 dòng sheet chạy theo nhịp** có tên nốt bên dưới + Keys Layout + 4 chế độ hiển thị *Falling / Lettered / Color-Coded / Standard*).
 
 ---
 
@@ -577,3 +578,4 @@ Thay vì nhớ từng lệnh rời rạc, mọi kiểm tra đã được gom và
 | **`v0.0.5`** | `2026-12-26` | `PATCH` (Doc Standard/TOC) | Áp dụng tiêu chuẩn **ISO 2145** (bỏ dấu chấm sau số mục cuối), thêm **`10-document-formatting-standard.md`** (chuẩn DOCX & Excel component matrix có hyperlinks), tối giản **Header/Footer** (bỏ chữ thừa `(100% Rust)`), và nâng cấp **Mục lục `.docx` thành danh sách Hyperlink bấm nhảy trực tiếp + dot leaders + `PAGEREF`**. |
 | **`v0.0.5.1`** | `2026-12-27` | `TINY` (Git SHA-256) | Chốt repo Git ở định dạng **`SHA-256`** khớp GitHub; thay `git-cliff 2.14.x` (libgit2 không hỗ trợ SHA-256) bằng **`scripts/gen-changelog.sh`** thuần `git log`, cập nhật `justfile`, CI Release Notes, setup scripts & tài liệu liên quan. |
 | **`v0.0.5.2`** | `2026-12-28` | `TINY` (Live Staff SVG) | Bổ sung đặc tả vẽ khuông nhạc tức thì `LiveStaffSvg` cho 1 nốt & hợp âm theo `sketches/sketch_1.png` (`09-ui-and-typography-guide.md` §3.3) và tham chiếu từ Mục `10.4`. |
+| **`v0.0.5.3`** | `2027-01-01` | `TINY` (3-Page UX Spec) | Chốt layout **3 Trang Chính** (`Note Detector` có chọn kích thước piano + nhãn `Do / C4` + Keys Layout; `Upload Sheet/MIDI`; `Play & Practice` có Tempo Maker + 1 dòng sheet chạy theo nhịp + 4 chế độ hiển thị). |

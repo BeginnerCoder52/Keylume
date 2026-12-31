@@ -3,15 +3,20 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | **Mã tài liệu** | `KEYLUME-DOC-LOG-001` |
-| **Phiên bản tài liệu** | **`v0.0.5.3`** |
+| **Phiên bản tài liệu** | **`v0.0.5.4`** |
 | **Trạng thái** | `Active` |
 | **Đối tượng đọc** | `DEV` |
 | **Nguồn chuẩn (SoT)** | `docs/dev/logs/release-validation-log.md` |
-| **Cập nhật lần cuối** | `2026-12-28` |
+| **Cập nhật lần cuối** | `2027-01-01` |
 
 Nhật ký tự kiểm tra & xác thực (Self-Verify & Validate) cho từng release tài liệu và mã nguồn.
 
 ---
+
+## `v0.0.5.4` (3-Page Web Layout Spec `v0.0.5.3`) — `2027-01-01`
+
+- **Phạm vi:** Chốt kiến trúc 3 trang chính (`Note Detector`, `Upload Sheet/MIDI`, `Play & Practice` với Tempo Maker + 1 dòng sheet + 4 chế độ hiển thị) trong `09-ui-and-typography-guide.md` (`v0.0.1.3`) và `00-master-plan.md` (`v0.0.5.3`); xuất `dist/docs/keylume-master-plan-v0.0.5.3.docx` và lưu `v0.0.5.2` vào `ARCHIVES/docs/`.
+- **Kiểm tra tự động:** PASS (`just check-docs` + `just check-loc` + `pre-commit`).
 
 ## `v0.0.5.3` (Live Staff SVG Spec `v0.0.5.2` + Sketch Reference) — `2026-12-28`
 
@@ -122,3 +127,4 @@ Nhật ký tự kiểm tra & xác thực (Self-Verify & Validate) cho từng rel
 | `v0.0.5.1` | `2026-12-27` | `TINY` | Ghi nhận baseline Git **SHA-256**, thay `git-cliff` bằng `scripts/gen-changelog.sh` và kết quả self-verify sau điều chỉnh. |
 | `v0.0.5.2` | `2026-12-28` | `TINY` | Ghi nhận hoàn tất Phase 0 P0.4 (`27/27` tests) và 4 tài liệu Excel kiến trúc `v0.0.1`. |
 | `v0.0.5.3` | `2026-12-28` | `TINY` | Ghi nhận cập nhật đặc tả `LiveStaffSvg` từ `sketches/sketch_1.png` và xuất DOCX `v0.0.5.2`. |
+| `v0.0.5.4` | `2027-01-01` | `TINY` | Ghi nhận cập nhật layout 3 trang chính (`09-ui-and-typography-guide.md` `v0.0.1.3`, Master Plan `v0.0.5.3`) & xuất DOCX `v0.0.5.3`. |
